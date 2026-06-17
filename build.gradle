@@ -1,0 +1,56 @@
+plugins {
+    id 'java'
+
+
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
+}
+
+application {
+    mainClass = 'org.example.Main'
+
+
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+
+
+tasks.register('prepareDocs', Copy) {
+
+    description = 'Copies files'
+
+    group = 'documentation'
+
+    from('src/main/resources/website') {
+
+        include '**/*.html'
+        include '**/*.css'
+        include '**/*.png'
+        include '**/*.jpg'
+    }
+
+    into("$rootDir/docs")
+}
